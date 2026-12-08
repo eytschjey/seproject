@@ -22,6 +22,7 @@ TESTS=(
   "res://tests/TestQueens.gd"
   "res://tests/TestKnightsTour.gd"
   "res://tests/TestDreadbury.gd"
+  "res://tests/TestZebraPuzzle.gd"
   "res://tests/TestMidnightBridge.gd"
   "res://tests/TestProgressStore.gd"
   "res://tests/TestJournal.gd"
@@ -35,6 +36,7 @@ TESTS=(
   "res://tests/TestLevel05Scene.gd"
   "res://tests/TestLevel06Scene.gd"
   "res://tests/TestLevel07Scene.gd"
+  "res://tests/TestLevel08Scene.gd"
 )
 
 SCENES=(
@@ -49,6 +51,7 @@ SCENES=(
   "scenes/levels/Level05_DreadburyManor.tscn"
   "scenes/levels/Level06_Cat.tscn"
   "scenes/levels/Level07_MidnightBridge.tscn"
+  "scenes/levels/Level08_ZebraPuzzle.tscn"
 )
 
 failed=0

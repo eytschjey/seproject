@@ -43,6 +43,7 @@ Sortiert von höchster zu niedrigster Priorität:
 | **13** | **PBI-13** | `#13` | **Speicherstand & Fortschrittsfreischaltung im Hauptmenü** | Epic 1 | `US-01`, `FR-01.1` | **P3 (Kann)** | **3** | — | Erledigt |
 | **14** | **PBI-14** | `#14` | **CI-Pipeline (GitHub Actions für Headless-Tests & Szenenvalidierung)** | Epic 8 | `US-23`, `US-24`, `NFR-02` | **P3 (Kann)** | **3** | — | Erledigt |
 | **15** | **PBI-15** | `#27` | **First-Person-Integration in allen übrigen Leveln (nach 3D-Asset-Austausch)** | Epic 9 | `US-25`, `FR-08.1` | **P2 (Soll–Kann)** | **8** | `PBI-03`, `PBI-05`–`PBI-08` | Offen |
+| **16** | **PBI-16** | `#29` | **Level 8: Einstein-Zebra-Rätsel (Headless-Logik, 3D-Szene & Tests)** | Epic 9 | `US-28`, `FR-09` | **P2 (Soll–Kann)** | **8** | — | Erledigt |
 
 **Summe offener Aufwand:** `33 Story Points`
 
@@ -62,6 +63,10 @@ Sortiert von höchster zu niedrigster Priorität:
 
 ### ~~PBI-10 (`#10`) & PBI-11 (`#11`): Bonuskammer — The Midnight Bridge (`P2`, 5 + 8 SP)~~ ✅ Erledigt
 - **Umgesetzt:** `scripts/logic/MidnightBridgeLogic.gd` (Dijkstra-Solver, `tests/TestMidnightBridge.gd`, 45 Assertions) + 3D-Szene `scenes/levels/Level07_MidnightBridge.tscn`, `scripts/levels/Level07Controller.gd` (flackernde Fackel mit schrumpfendem Lichtradius, 15:00-Countdown, 3D-Picking, Undo, Auto-Solver), Hauptmenü-Eintrag & `tests/TestLevel07Scene.gd` (17 Checks).
+
+### ~~PBI-16 (`#29`): Level 8 — Einstein's Zebra Puzzle (`P2`, 8 SP)~~ ✅ Erledigt
+- **Umgesetzt:** `scripts/logic/ZebraPuzzleLogic.gd` prüft alle 14 kanonischen Hinweise und enumeriert die eindeutige Lösung; `scenes/levels/Level08_ZebraPuzzle.tscn` zeigt einen fünf Häuser umfassenden Deduktionsgarten mit auswählbarem 5×5 Kategorienraster, Hinweistext, Prüfung und Fortschrittsspeicherung.
+- **Verifikation:** `tests/TestZebraPuzzle.gd` und `tests/TestLevel08Scene.gd`; CI Runner validiert die Szene und führt beide Testsuiten aus.
 
 ---
 

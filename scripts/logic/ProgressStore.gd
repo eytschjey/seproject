@@ -14,6 +14,7 @@ const LEVEL_IDS: Array[String] = [
 	"level05",
 	"level06",
 	"level07",
+	"level08",
 ]
 
 signal level_completed(level_id: String)

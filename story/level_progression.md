@@ -34,6 +34,8 @@ Instead of answering text questions in static pop-up menus, the player solves th
 [Level 6: The Cat Sanctuary]        --> Atmospheric 3D Model Exhibit & Interactive Sanctuary
                ↓
 [Bonus Chamber: The Midnight Bridge]--> Time-Critical Resource Management
+               ↓ (optional menu challenge)
+[Level 8: Einstein's Zebra Puzzle] --> Multi-category Deduction & Investigation
 ```
 
 ---
@@ -221,6 +223,16 @@ Instead of answering text questions in static pop-up menus, the player solves th
   * **Interactive Turntable:** Toggleable smooth orbital rotation around the cat's vertical axis.
   * **Animation Playback:** Play/pause toggle for the embedded Skeletal/Keyframe animation track.
   * **3D Mouse Picking:** Direct left-click on the cat triggers a physical hop tween and purr counter. Reaching 5 pets unlocks the "PURR-FECTION ACHIEVED" banner.
+
+---
+
+# Level 8: Einstein's Zebra Puzzle (Optional Deduction Garden)
+
+* **Riddle:** *The Zebra Puzzle* (Chapter 4, Section 4.8.2; 14 clues from the catalog).
+* **Theme / Setting:** A quiet row of five neighboring houses, each with a distinct numbered position.
+* **Objective:** Deduce each house's color, resident nationality, pet, drink, and cigarette brand, then identify who owns the zebra.
+* **Mechanics:** The player reads the 14 clues beside a five-column house grid and assigns one value from each category to each house. A value can occupy only one house in its category. Submitting checks every canonical clue; incomplete and inconsistent grids receive feedback. The unique solution reveals that the Japanese resident owns the zebra and records level completion.
+* **Implementation:** `ZebraPuzzleLogic.gd` is a headless constraint model with exhaustive category-permutation solving; `Level08_ZebraPuzzle.tscn` and `Level08ZebraController.gd` provide the 3D garden and assignment UI.
 
 ---
 
