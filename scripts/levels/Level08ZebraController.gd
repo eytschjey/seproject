@@ -226,20 +226,21 @@ func _build_person(house: Node3D, house_index: int) -> void:
 	house.add_child(person)
 	var character := CHARACTER_SCENES[house_index].instantiate() as Node3D
 	character.name = "BlockyResident"
+	character.scale = Vector3.ONE * 0.62
 	character.add_to_group("level08_resident_models")
 	person.add_child(character)
 	var stripes: Array = []
 	for stripe_index in 3:
 		var stripe := CSGBox3D.new()
-		stripe.size = Vector3(0.54, 0.11, 0.035)
-		stripe.position = Vector3(0, 0.98 - stripe_index * 0.16, 0.36)
+		stripe.size = Vector3(0.42, 0.09, 0.035)
+		stripe.position = Vector3(0, 0.72 - stripe_index * 0.12, 0.22)
 		var stripe_mat := StandardMaterial3D.new()
 		stripe_mat.albedo_color = Color(0.37, 0.38, 0.39)
 		stripe.material = stripe_mat
 		person.add_child(stripe)
 		stripes.append(stripe_mat)
 	flag_stripes.append(stripes)
-	var label := _world_label("RESIDENT?", Vector3(0, 1.55, 0.15), 22)
+	var label := _world_label("RESIDENT?", Vector3(0, 1.38, 0.15), 22)
 	person.add_child(label)
 	person_labels.append(label)
 	_add_pick_target(person, "Nationality", house_index, Vector3(0, 0.77, 0), Vector3(0.9, 1.75, 0.8))
@@ -267,7 +268,7 @@ func _create_pet_variant(parent: Node3D, pet_name: String) -> Node3D:
 		var pet_scene: PackedScene = DOG_PET_SCENE if pet_name == "Dog" else FOX_PET_SCENE
 		var pet_model := pet_scene.instantiate() as Node3D
 		pet_model.name = "CubePetModel"
-		pet_model.scale = Vector3.ONE * 0.72
+		pet_model.scale = Vector3.ONE * 0.5
 		pet_model.position.y = 0.03
 		pet_model.add_to_group("level08_cube_pet_models")
 		root.add_child(pet_model)

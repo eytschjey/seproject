@@ -32,6 +32,7 @@ func _init() -> void:
 		target_counts[category] = int(target_counts.get(category, 0)) + 1
 	t.check(target_counts.size() == 5 and target_counts["Color"] == 5 and target_counts["Nationality"] == 5 and target_counts["Pet"] == 5 and target_counts["Drink"] == 5 and target_counts["Cigarette"] == 5, "Each clue category is attached to one clickable 3D model in every house")
 	t.check(scene.get_node("House5/Person/BlockyResident") != null and scene.get_node("House5/Pet") != null, "Each house displays a blocky resident and pet model")
+	t.check(is_equal_approx(scene.get_node("House1/Person/BlockyResident").scale.x, 0.62) and is_equal_approx(scene.pet_variants[0]["Dog"].get_node("CubePetModel").scale.x, 0.5), "Resident and pet models stay proportionate to the house greyboxes")
 	t.check(scene.logic.CLUES.size() == 14, "Clue panel presents all 14 canonical statements")
 	scene.clues_button.pressed.emit()
 	t.check(scene.clue_panel.visible and scene.clues_button.text == "Hide Clues", "Clue panel opens from the HUD button")
