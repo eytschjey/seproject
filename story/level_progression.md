@@ -231,8 +231,8 @@ Instead of answering text questions in static pop-up menus, the player solves th
 * **Riddle:** *The Zebra Puzzle* (Chapter 4, Section 4.8.2; 14 clues from the catalog).
 * **Theme / Setting:** A quiet row of five neighboring houses, each with a distinct numbered position.
 * **Objective:** Deduce each house's color, resident nationality, pet, drink, and cigarette brand, then identify who owns the zebra.
-* **Mechanics:** The player reads the 14 clues beside a five-column house grid and assigns one value from each category to each house. A value can occupy only one house in its category. Submitting checks every canonical clue; incomplete and inconsistent grids receive feedback. The unique solution reveals that the Japanese resident owns the zebra and records level completion.
-* **Implementation:** `ZebraPuzzleLogic.gd` is a headless constraint model with exhaustive category-permutation solving; `Level08_ZebraPuzzle.tscn` and `Level08ZebraController.gd` provide the 3D garden and assignment UI.
+* **Mechanics:** The player reads the 14 clues, then clicks each house, person, pet, drink, or cigarette model and chooses a value from the contextual popup. House walls change to the selected color, residents wear simplified flag shirts, and the selected pet and drink appear beside the house. Each value can occupy only one house in its category. Submitting checks every canonical clue; incomplete and inconsistent assignments receive feedback. The unique solution reveals that the Japanese resident owns the zebra and records level completion.
+* **Implementation:** `ZebraPuzzleLogic.gd` is a headless constraint model with exhaustive category-permutation solving; `Level08_ZebraPuzzle.tscn` and `Level08ZebraController.gd` provide interactive greybox models, raycast picking, a cursor-positioned choice popup, and the clue panel.
 
 ---
 

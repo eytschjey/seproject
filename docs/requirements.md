@@ -122,7 +122,7 @@ SEProject übersetzt klassische Rätsel der theoretischen Informatik — Zustand
 | **FR-08.2** | **In-Game-Logikjournal:** Implementierung eines umschaltbaren Notizbuchs (`[J]` / `[Tab]`), das entdeckte Türinschriften (Level 2) und Hinweise (Level 5) automatisch protokolliert, inkl. interaktiver Deduktions-Scratchpad-Matrix (`✓` / `✗`). | Soll | Implementiert |
 | **FR-08.3** | **Bonuskammer — The Midnight Bridge:** Implementierung des *Brücken-und-Fackel-Problems* (4 Reisende mit Geschwindigkeiten 1, 2, 5 und 8 Minuten; max. 2 Personen gleichzeitig auf der Brücke; striktes 15-Minuten-Fackellimit) mit Headless-Logik, 3D-Szene und Tests. | Kann | Implementiert |
 | **FR-08.4** | **3D-Asset-Austausch:** Schrittweiser Ersatz der CSG-Greybox-Geometrie in Level 1–5 durch vererbte `.glb`-Prefabs unter Beibehaltung von Knotenpfaden, Kollisions-Pickern und Animations-Pivots. | Kann | Geplant |
-| **FR-09** | **Level 8 — Einstein-Zebra-Rätsel:** Der Spieler ordnet Nationalitäten, Hausfarben, Haustiere, Getränke und Zigarettenmarken anhand der 14 Hinweise fünf Häusern zu. Das Modell validiert vollständige, eindeutige Kategorien und löst nur die kanonisch konsistente Belegung als Sieg. | Soll–Kann | Implementiert |
+| **FR-09** | **Level 8 — Einstein-Zebra-Rätsel:** Der Spieler ordnet Nationalitäten, Hausfarben, Haustiere, Getränke und Zigarettenmarken anhand der 14 Hinweise fünf Häusern zu, indem er die jeweiligen 3D-Modelle anklickt und eine Auswahl aus dem Kontext-Popup trifft. Das Modell validiert vollständige, eindeutige Kategorien und löst nur die kanonisch konsistente Belegung als Sieg. | Soll–Kann | Implementiert |
 
 ---
 

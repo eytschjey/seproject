@@ -14,12 +14,31 @@ func _init() -> void:
 	current_scene = scene
 	await process_frame
 	t.check(scene.logic != null, "Level creates its headless logic model")
-	t.check(scene.choices.size() == 25, "Grid creates five categories for each of five houses")
-	t.check(scene.get_node("House5") != null, "3D room displays all five houses")
+	t.check(scene.click_targets.size() == 25, "Five model categories in each of five houses have click targets")
+	var target_counts: Dictionary = {}
+	for target in scene.click_targets:
+		var category: String = str(target.get_meta("zebra_category"))
+		target_counts[category] = int(target_counts.get(category, 0)) + 1
+	t.check(target_counts.size() == 5 and target_counts["Color"] == 5 and target_counts["Nationality"] == 5 and target_counts["Pet"] == 5 and target_counts["Drink"] == 5 and target_counts["Cigarette"] == 5, "Each clue category is attached to one clickable 3D model in every house")
+	t.check(scene.get_node("House5/Person") != null and scene.get_node("House5/Pet") != null, "Each house displays a person and pet greybox")
 	t.check(scene.logic.CLUES.size() == 14, "Clue panel presents all 14 canonical statements")
+	scene.clues_button.pressed.emit()
+	t.check(scene.clue_panel.visible and scene.clues_button.text == "Hide Clues", "Clue panel opens from the HUD button")
+	scene.clues_button.pressed.emit()
+	scene.open_selection_for("Color", 0, Vector2(700, 300))
+	t.check(scene.popup_panel.visible and scene.popup_title.text == "House 1 · Color", "Clicking a model opens a category-specific choice popup")
+	scene.popup_items.get_child(1).pressed.emit()
+	t.check(scene.logic.assignments["Color"][0] == "Red" and scene.house_labels[0].text.contains("Red"), "Choosing Red assigns and recolors the selected house")
+	await physics_frame
+	var pet_target: Area3D = scene.click_targets[6]
+	var pet_screen_position: Vector2 = scene.camera.unproject_position(pet_target.global_position)
+	var pet_clicked: bool = scene.handle_world_click(pet_screen_position)
+	t.check(pet_clicked and scene.selected_category == "Pet" and scene.selected_house == 1, "Camera ray picking opens the popup for the clicked 3D pet")
 	t.check(not scene.submit_answer(), "Incomplete player grid is rejected")
 	var solution: Dictionary = Logic.solve_all()[0]
 	scene.assign_answer(solution)
+	t.check(scene.pet_variants[4]["Zebra"].visible, "Assigning Zebra displays the zebra greybox beside House 5")
+	t.check(scene.flag_stripes[4][2].albedo_color == scene.NATIONALITY_FLAGS["Japanese"][2], "Japanese assignment updates the resident's flag shirt")
 	t.check(scene.submit_answer(), "Submitting all correct deductions solves the level")
 	var stored = ProgressStore.new(TEST_SAVE_PATH)
 	t.check(stored.is_completed("level08"), "Victory persists Level 8 completion")

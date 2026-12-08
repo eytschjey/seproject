@@ -257,4 +257,5 @@ Jede User Story folgt dem agilen Format (**Als** `<Rolle>` **möchte ich** `<Fun
 - **Zugehörige Anforderungen:** `FR-09`
 - **Status:** Implementiert *(Headless-Modell, fünf Häuser, 14 Hinweise, vollständige Zuordnung und Siegprüfung)*
 - **Akzeptanzkriterien:**
-  - **Gegeben**, fünf Häuser und die 14 Hinweise sind sichtbar, **Wenn** ich jede Nationalität, Farbe, jedes Haustier, Getränk und jede Zigarettenmarke genau einem Haus zuordne, **Dann** akzeptiert das Spiel nur eine vollständige Belegung, die alle Hinweise erfüllt, und bestätigt, dass der Japaner das Zebra besitzt.
+  - **Gegeben**, fünf Häuser und die 14 Hinweise sind sichtbar, **Wenn** ich ein Haus, einen Bewohner, ein Haustier, ein Getränk oder eine Zigarettenpackung anklicke und den passenden Eintrag im Popup wähle, **Dann** wird das Modell sichtbar aktualisiert und genau eine Auswahl je Kategorie und Hausbelegung geführt.
+  - **Gegeben**, alle Kategorien sind zugeordnet, **Wenn** ich die Lösung prüfe, **Dann** akzeptiert das Spiel nur eine vollständige Belegung, die alle Hinweise erfüllt, und bestätigt, dass der Japaner das Zebra besitzt.

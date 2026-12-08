@@ -65,7 +65,7 @@ Sortiert von höchster zu niedrigster Priorität:
 - **Umgesetzt:** `scripts/logic/MidnightBridgeLogic.gd` (Dijkstra-Solver, `tests/TestMidnightBridge.gd`, 45 Assertions) + 3D-Szene `scenes/levels/Level07_MidnightBridge.tscn`, `scripts/levels/Level07Controller.gd` (flackernde Fackel mit schrumpfendem Lichtradius, 15:00-Countdown, 3D-Picking, Undo, Auto-Solver), Hauptmenü-Eintrag & `tests/TestLevel07Scene.gd` (17 Checks).
 
 ### ~~PBI-16 (`#29`): Level 8 — Einstein's Zebra Puzzle (`P2`, 8 SP)~~ ✅ Erledigt
-- **Umgesetzt:** `scripts/logic/ZebraPuzzleLogic.gd` prüft alle 14 kanonischen Hinweise und enumeriert die eindeutige Lösung; `scenes/levels/Level08_ZebraPuzzle.tscn` zeigt einen fünf Häuser umfassenden Deduktionsgarten mit auswählbarem 5×5 Kategorienraster, Hinweistext, Prüfung und Fortschrittsspeicherung.
+- **Umgesetzt:** `scripts/logic/ZebraPuzzleLogic.gd` prüft alle 14 kanonischen Hinweise und enumeriert die eindeutige Lösung; `scenes/levels/Level08_ZebraPuzzle.tscn` zeigt fünf Häuser mit anklickbaren 3D-Greyboxen für Hausfarbe, Bewohner, Haustier, Getränk und Zigarettenmarke. Ein kontextbezogenes Popup am Mauszeiger weist die Auswahl zu; Hinweistext, Prüfung und Fortschrittsspeicherung sind enthalten.
 - **Verifikation:** `tests/TestZebraPuzzle.gd` und `tests/TestLevel08Scene.gd`; CI Runner validiert die Szene und führt beide Testsuiten aus.
 
 ---
