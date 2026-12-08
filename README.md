@@ -137,7 +137,7 @@ seproject/
 │   ├── TestLevel07Scene.gd        # Integration test for Bonus Chamber 3D scene & torch (17 checks)
 │   ├── TestProgressStore.gd       # Persistence & Main Menu progress UI tests
 │   ├── TestZebraPuzzle.gd         # Zebra clue consistency, uniqueness & assignment tests
-│   └── TestLevel08Scene.gd        # Level 8 scene, answer grid & completion persistence
+│   └── TestLevel08Scene.gd        # Level 8 model picking, choice popup & completion
 │
 ├── project.godot                  # Godot 4.x project configuration & input maps
 ├── icon.svg                       # Default project icon
