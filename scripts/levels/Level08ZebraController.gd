@@ -4,6 +4,12 @@ extends Node3D
 
 const Logic = preload("res://scripts/logic/ZebraPuzzleLogic.gd")
 const ProgressStore = preload("res://scripts/logic/ProgressStore.gd")
+const PATH_SCENE = preload("res://scenes/props/NaturePath.tscn")
+const FENCE_SCENE = preload("res://scenes/props/NatureFence.tscn")
+const TREE_SCENE = preload("res://scenes/props/NatureOak.tscn")
+const BUSH_SCENE = preload("res://scenes/props/NatureBush.tscn")
+const RED_FLOWER_SCENE = preload("res://scenes/props/NatureRedFlower.tscn")
+const YELLOW_FLOWER_SCENE = preload("res://scenes/props/NatureYellowFlower.tscn")
 
 const HOUSE_SPACING := 3.7
 const HOUSE_COLORS := {
@@ -112,6 +118,7 @@ func _build_houses() -> void:
 	ground_mat.albedo_color = Color(0.22, 0.27, 0.22)
 	ground.material = ground_mat
 	add_child(ground)
+	_build_garden_scenery()
 	for house_index in Logic.HOUSE_COUNT:
 		var house := Node3D.new()
 		house.name = "House%d" % (house_index + 1)
@@ -143,6 +150,44 @@ func _build_houses() -> void:
 	add_child(camera)
 	camera.look_at(Vector3(0, 0.5, 0.8), Vector3.UP)
 	camera.current = true
+
+func _build_garden_scenery() -> void:
+	# A tiled path gives the row a clear garden setting while leaving the puzzle
+	# models and their raycast targets unobstructed.
+	for tile_index in 19:
+		var path_tile := PATH_SCENE.instantiate() as Node3D
+		path_tile.position = Vector3(-9.0 + float(tile_index), 0.02, 3.25)
+		path_tile.add_to_group("level08_garden_scenery")
+		add_child(path_tile)
+	for fence_index in 20:
+		var fence := FENCE_SCENE.instantiate() as Node3D
+		fence.position = Vector3(-9.5 + float(fence_index), 0.02, -3.1)
+		fence.add_to_group("level08_garden_scenery")
+		add_child(fence)
+	for tree_data in [
+		{"position": Vector3(-9.0, 0.0, -3.9), "scale": 1.8},
+		{"position": Vector3(-6.3, 0.0, -4.1), "scale": 1.5},
+		{"position": Vector3(6.3, 0.0, -4.1), "scale": 1.5},
+		{"position": Vector3(9.0, 0.0, -3.9), "scale": 1.8},
+	]:
+		var tree := TREE_SCENE.instantiate() as Node3D
+		tree.position = tree_data["position"]
+		tree.scale = Vector3.ONE * float(tree_data["scale"])
+		tree.add_to_group("level08_garden_scenery")
+		add_child(tree)
+	for decoration in [
+		{"scene": BUSH_SCENE, "position": Vector3(-8.1, 0.0, 2.8), "scale": 1.5},
+		{"scene": BUSH_SCENE, "position": Vector3(8.1, 0.0, 2.8), "scale": 1.5},
+		{"scene": RED_FLOWER_SCENE, "position": Vector3(-7.3, 0.0, 2.8), "scale": 1.5},
+		{"scene": YELLOW_FLOWER_SCENE, "position": Vector3(-5.8, 0.0, 2.8), "scale": 1.5},
+		{"scene": YELLOW_FLOWER_SCENE, "position": Vector3(5.8, 0.0, 2.8), "scale": 1.5},
+		{"scene": RED_FLOWER_SCENE, "position": Vector3(7.3, 0.0, 2.8), "scale": 1.5},
+	]:
+		var prop := (decoration["scene"] as PackedScene).instantiate() as Node3D
+		prop.position = decoration["position"]
+		prop.scale = Vector3.ONE * float(decoration["scale"])
+		prop.add_to_group("level08_garden_scenery")
+		add_child(prop)
 
 func _build_house_model(house: Node3D, house_index: int) -> void:
 	var body := CSGBox3D.new()

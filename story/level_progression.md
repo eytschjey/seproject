@@ -229,10 +229,10 @@ Instead of answering text questions in static pop-up menus, the player solves th
 # Level 8: Einstein's Zebra Puzzle (Optional Deduction Garden)
 
 * **Riddle:** *The Zebra Puzzle* (Chapter 4, Section 4.8.2; 14 clues from the catalog).
-* **Theme / Setting:** A quiet row of five neighboring houses, each with a distinct numbered position.
+* **Theme / Setting:** A quiet row of five neighboring houses, framed by a tiled garden path, fence, oak trees, bushes, and flowers from Kenney's CC0 Nature Kit.
 * **Objective:** Deduce each house's color, resident nationality, pet, drink, and cigarette brand, then identify who owns the zebra.
 * **Mechanics:** The player reads the 14 clues, then clicks each house, person, pet, drink, or cigarette model and chooses a value from the contextual popup. House walls change to the selected color, residents wear simplified flag shirts, and the selected pet and drink appear beside the house. Each value can occupy only one house in its category. Submitting checks every canonical clue; incomplete and inconsistent assignments receive feedback. The unique solution reveals that the Japanese resident owns the zebra and records level completion.
-* **Implementation:** `ZebraPuzzleLogic.gd` is a headless constraint model with exhaustive category-permutation solving; `Level08_ZebraPuzzle.tscn` and `Level08ZebraController.gd` provide interactive greybox models, raycast picking, a cursor-positioned choice popup, and the clue panel.
+* **Implementation:** `ZebraPuzzleLogic.gd` is a headless constraint model with exhaustive category-permutation solving; `Level08_ZebraPuzzle.tscn` and `Level08ZebraController.gd` provide interactive greybox puzzle models, reusable Kenney Nature Kit scenery prefabs, raycast picking, a cursor-positioned choice popup, and the clue panel.
 
 ---
 

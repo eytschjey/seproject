@@ -125,7 +125,7 @@ seproject/
 ├── assets/                      # Imported 3D models and textures (assets/models/)
 ├── scenes/
 │   ├── ui/                      # Global UI screens (MainMenu.tscn)
-│   ├── props/                   # Prefabs inherited from imported 3D models (Cat.tscn)
+│   ├── props/                   # Prefabs inherited from imported 3D models (Cat.tscn, Nature Kit scenery)
 │   └── levels/                  # 3D level scenes (Level01..Level08; Level07 is bonus)
 ├── scripts/
 │   ├── core/                    # Shared components (BackToMenuButton.gd)
