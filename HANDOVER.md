@@ -8,7 +8,7 @@
 
 ## 📌 Executive Summary of Completed Work
 
-16. **Einstein's Zebra Puzzle (`PBI-16` / `#29`):** Added `ZebraPuzzleLogic.gd` with exhaustive permutation solving and canonical clue validation, plus a five-house garden where clicking the house, person, pet, drink, or cigarette opens a contextual choice popup. Chosen values update the house color, flag shirt, and prop models. Kenney CC0 Nature Kit prefabs add a tiled path, short side fences, oak trees, bushes, and flowers in muted colors around the greybox puzzle models. Includes all 14 clues, menu/progress integration, and headless logic and scene suites (`TestZebraPuzzle.gd`, `TestLevel08Scene.gd`).
+16. **Einstein's Zebra Puzzle (`PBI-16` / `#29`):** Added `ZebraPuzzleLogic.gd` with exhaustive permutation solving and canonical clue validation, plus a five-house garden where clicking the house, person, pet, drink, or cigarette opens a contextual choice popup. Five Kenney blocky characters are residents; the flag shirt overlay changes with nationality. Cube Pets dog and fox models replace those two pet greyboxes, while the snail, horse, and zebra remain greybox because no matching models were supplied. Muted Kenney Nature Kit prefabs provide the garden path, short side fences, oaks, bushes, and flowers. Includes all 14 clues, menu/progress integration, and headless logic and scene suites (`TestZebraPuzzle.gd`, `TestLevel08Scene.gd`).
 
 1. **Riddle Research, Requirements & Game Design:**
    * All 21 logic riddles from Prof. Dr. Karl Stroetmann's textbook extracted and formalized in [`story/logical_riddles.md`](story/logical_riddles.md).

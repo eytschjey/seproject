@@ -15,13 +15,15 @@ func _init() -> void:
 	await process_frame
 	t.check(scene.logic != null, "Level creates its headless logic model")
 	t.check(get_nodes_in_group("level08_garden_scenery").size() == 33, "Garden scene includes path, side fences, trees, bushes, and flowers")
+	t.check(get_nodes_in_group("level08_resident_models").size() == 5, "Five distinct Kenney blocky resident models are present")
+	t.check(get_nodes_in_group("level08_cube_pet_models").size() == 10, "Dog and fox assignments use Cube Pets models in every house")
 	t.check(scene.click_targets.size() == 25, "Five model categories in each of five houses have click targets")
 	var target_counts: Dictionary = {}
 	for target in scene.click_targets:
 		var category: String = str(target.get_meta("zebra_category"))
 		target_counts[category] = int(target_counts.get(category, 0)) + 1
 	t.check(target_counts.size() == 5 and target_counts["Color"] == 5 and target_counts["Nationality"] == 5 and target_counts["Pet"] == 5 and target_counts["Drink"] == 5 and target_counts["Cigarette"] == 5, "Each clue category is attached to one clickable 3D model in every house")
-	t.check(scene.get_node("House5/Person") != null and scene.get_node("House5/Pet") != null, "Each house displays a person and pet greybox")
+	t.check(scene.get_node("House5/Person/BlockyResident") != null and scene.get_node("House5/Pet") != null, "Each house displays a blocky resident and pet model")
 	t.check(scene.logic.CLUES.size() == 14, "Clue panel presents all 14 canonical statements")
 	scene.clues_button.pressed.emit()
 	t.check(scene.clue_panel.visible and scene.clues_button.text == "Hide Clues", "Clue panel opens from the HUD button")
@@ -38,6 +40,10 @@ func _init() -> void:
 	t.check(not scene.submit_answer(), "Incomplete player grid is rejected")
 	var solution: Dictionary = Logic.solve_all()[0]
 	scene.assign_answer(solution)
+	var dog_house_index: int = solution["Pet"].find("Dog")
+	var fox_house_index: int = solution["Pet"].find("Fox")
+	t.check(scene.pet_variants[dog_house_index]["Dog"].visible, "Dog deduction displays the Cube Pets dog model")
+	t.check(scene.pet_variants[fox_house_index]["Fox"].visible, "Fox deduction displays the Cube Pets fox model")
 	t.check(scene.pet_variants[4]["Zebra"].visible, "Assigning Zebra displays the zebra greybox beside House 5")
 	t.check(scene.flag_stripes[4][2].albedo_color == scene.NATIONALITY_FLAGS["Japanese"][2], "Japanese assignment updates the resident's flag shirt")
 	t.check(scene.submit_answer(), "Submitting all correct deductions solves the level")

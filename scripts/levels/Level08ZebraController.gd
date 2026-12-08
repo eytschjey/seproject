@@ -10,6 +10,15 @@ const TREE_SCENE = preload("res://scenes/props/NatureOak.tscn")
 const BUSH_SCENE = preload("res://scenes/props/NatureBush.tscn")
 const RED_FLOWER_SCENE = preload("res://scenes/props/NatureRedFlower.tscn")
 const YELLOW_FLOWER_SCENE = preload("res://scenes/props/NatureYellowFlower.tscn")
+const CHARACTER_SCENES: Array[PackedScene] = [
+	preload("res://scenes/props/BlockyResidentA.tscn"),
+	preload("res://scenes/props/BlockyResidentC.tscn"),
+	preload("res://scenes/props/BlockyResidentE.tscn"),
+	preload("res://scenes/props/BlockyResidentI.tscn"),
+	preload("res://scenes/props/BlockyResidentK.tscn"),
+]
+const DOG_PET_SCENE = preload("res://scenes/props/CubePetDog.tscn")
+const FOX_PET_SCENE = preload("res://scenes/props/CubePetFox.tscn")
 
 const HOUSE_SPACING := 3.7
 const HOUSE_COLORS := {
@@ -215,42 +224,22 @@ func _build_person(house: Node3D, house_index: int) -> void:
 	person.name = "Person"
 	person.position = Vector3(-0.38, 0, 1.3)
 	house.add_child(person)
-	var shirt := StandardMaterial3D.new()
-	shirt.albedo_color = Color(0.48, 0.49, 0.48)
-	shirt.roughness = 0.9
-	shirt_materials.append(shirt)
-	var torso := CSGBox3D.new()
-	torso.size = Vector3(0.5, 0.7, 0.32)
-	torso.position.y = 0.78
-	torso.material = shirt
-	person.add_child(torso)
+	var character := CHARACTER_SCENES[house_index].instantiate() as Node3D
+	character.name = "BlockyResident"
+	character.add_to_group("level08_resident_models")
+	person.add_child(character)
 	var stripes: Array = []
 	for stripe_index in 3:
 		var stripe := CSGBox3D.new()
-		stripe.size = Vector3(0.49, 0.14, 0.035)
-		stripe.position = Vector3(0, 0.98 - stripe_index * 0.2, 0.18)
+		stripe.size = Vector3(0.54, 0.11, 0.035)
+		stripe.position = Vector3(0, 0.98 - stripe_index * 0.16, 0.36)
 		var stripe_mat := StandardMaterial3D.new()
 		stripe_mat.albedo_color = Color(0.37, 0.38, 0.39)
 		stripe.material = stripe_mat
 		person.add_child(stripe)
 		stripes.append(stripe_mat)
 	flag_stripes.append(stripes)
-	var head := CSGSphere3D.new()
-	head.radius = 0.24
-	head.position.y = 1.32
-	var skin := StandardMaterial3D.new()
-	skin.albedo_color = Color(0.67, 0.55, 0.43)
-	head.material = skin
-	person.add_child(head)
-	for leg_x in [-0.14, 0.14]:
-		var leg := CSGBox3D.new()
-		leg.size = Vector3(0.15, 0.55, 0.2)
-		leg.position = Vector3(leg_x, 0.28, 0)
-		var pants := StandardMaterial3D.new()
-		pants.albedo_color = Color(0.23, 0.25, 0.28)
-		leg.material = pants
-		person.add_child(leg)
-	var label := _world_label("RESIDENT?", Vector3(0, 1.65, 0.15), 22)
+	var label := _world_label("RESIDENT?", Vector3(0, 1.55, 0.15), 22)
 	person.add_child(label)
 	person_labels.append(label)
 	_add_pick_target(person, "Nationality", house_index, Vector3(0, 0.77, 0), Vector3(0.9, 1.75, 0.8))
@@ -274,6 +263,15 @@ func _create_pet_variant(parent: Node3D, pet_name: String) -> Node3D:
 	var root := Node3D.new()
 	root.name = pet_name
 	parent.add_child(root)
+	if pet_name == "Dog" or pet_name == "Fox":
+		var pet_scene: PackedScene = DOG_PET_SCENE if pet_name == "Dog" else FOX_PET_SCENE
+		var pet_model := pet_scene.instantiate() as Node3D
+		pet_model.name = "CubePetModel"
+		pet_model.scale = Vector3.ONE * 0.72
+		pet_model.position.y = 0.03
+		pet_model.add_to_group("level08_cube_pet_models")
+		root.add_child(pet_model)
+		return root
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = PET_COLORS[pet_name]
 	mat.roughness = 0.88
