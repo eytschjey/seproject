@@ -122,6 +122,7 @@ SEProject übersetzt klassische Rätsel der theoretischen Informatik — Zustand
 | **FR-08.2** | **In-Game-Logikjournal:** Implementierung eines umschaltbaren Notizbuchs (`[J]` / `[Tab]`), das entdeckte Türinschriften (Level 2) und Hinweise (Level 5) automatisch protokolliert, inkl. interaktiver Deduktions-Scratchpad-Matrix (`✓` / `✗`). | Soll | Implementiert |
 | **FR-08.3** | **Bonuskammer — The Midnight Bridge:** Implementierung des *Brücken-und-Fackel-Problems* (4 Reisende mit Geschwindigkeiten 1, 2, 5 und 8 Minuten; max. 2 Personen gleichzeitig auf der Brücke; striktes 15-Minuten-Fackellimit) mit Headless-Logik, 3D-Szene und Tests. | Kann | Implementiert |
 | **FR-08.4** | **3D-Asset-Austausch:** Schrittweiser Ersatz der CSG-Greybox-Geometrie in Level 1–5 durch vererbte `.glb`-Prefabs unter Beibehaltung von Knotenpfaden, Kollisions-Pickern und Animations-Pivots. | Kann | Geplant |
+| **FR-09** | **Level 8 — Einstein-Zebra-Rätsel:** Der Spieler ordnet Nationalitäten, Hausfarben, Haustiere, Getränke und Zigarettenmarken anhand der 14 Hinweise fünf Häusern zu, indem er die jeweiligen 3D-Modelle anklickt und eine Auswahl aus dem Kontext-Popup trifft. Das Modell validiert vollständige, eindeutige Kategorien und löst nur die kanonisch konsistente Belegung als Sieg. | Soll–Kann | Implementiert |
 
 ---
 
@@ -152,4 +153,5 @@ SEProject übersetzt klassische Rätsel der theoretischen Informatik — Zustand
 | **FR-08.1** (Player) | `scenes/player/Player.tscn`, `scripts/player/PlayerController.gd`, `scripts/core/Interactable3D.gd` | `tests/TestPlayerController.gd` (21) | Implementiert |
 | **FR-08.2** (Journal) | `scripts/logic/JournalState.gd`, `scenes/ui/Journal.tscn`, `scripts/ui/JournalController.gd` | `tests/TestJournal.gd` (53) | Implementiert |
 | **FR-08.3** (Midnight Bridge) | `scripts/logic/MidnightBridgeLogic.gd`, `scenes/levels/Level07_MidnightBridge.tscn`, `scripts/levels/Level07Controller.gd` | `tests/TestMidnightBridge.gd` (45), `tests/TestLevel07Scene.gd` (17) | Implementiert |
+| **FR-09** (Einstein-Zebra-Rätsel) | `scripts/logic/ZebraPuzzleLogic.gd`, `scenes/levels/Level08_ZebraPuzzle.tscn`, `scripts/levels/Level08ZebraController.gd` | `tests/TestZebraPuzzle.gd`, `tests/TestLevel08Scene.gd` | Implementiert |
 | **FR-08** (Übriges Backlog) | `story/level_progression.md`, `HANDOVER.md`, `docs/backlog.md` | Geplant | Geplant |

@@ -13,6 +13,7 @@ const LEVELS: Array[Dictionary] = [
 	{"id": "level05", "title": "Level 5: Dreadbury Manor", "scene": "res://scenes/levels/Level05_DreadburyManor.tscn"},
 	{"id": "level06", "title": "Level 6: The Cat (Showcase)", "scene": "res://scenes/levels/Level06_Cat.tscn"},
 	{"id": "level07", "title": "Bonus: The Midnight Bridge", "scene": "res://scenes/levels/Level07_MidnightBridge.tscn"},
+	{"id": "level08", "title": "Level 8: Einstein's Zebra Puzzle", "scene": "res://scenes/levels/Level08_ZebraPuzzle.tscn"},
 ]
 
 @onready var level_list: VBoxContainer = %LevelList
@@ -31,6 +32,7 @@ const LEVEL_ACCENTS: Array[Color] = [
 	Color(0.48, 0.38, 0.54, 0.65), # Level 5: Dusty Plum
 	Color(0.56, 0.42, 0.46, 0.65), # Level 6: Dusty Rose
 	Color(0.68, 0.48, 0.26, 0.70), # Bonus: Ember-Amber
+	Color(0.52, 0.48, 0.35, 0.72), # Level 8: Warm Walnut
 ]
 
 func _make_button_style(bg: Color, border: Color) -> StyleBoxFlat:

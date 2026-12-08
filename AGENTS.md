@@ -125,8 +125,8 @@ seproject/
 ├── assets/                      # Imported 3D models and textures (assets/models/)
 ├── scenes/
 │   ├── ui/                      # Global UI screens (MainMenu.tscn)
-│   ├── props/                   # Prefabs inherited from imported 3D models (Cat.tscn)
-│   └── levels/                  # 3D level scenes (Level01..Level06)
+│   ├── props/                   # Prefabs inherited from imported 3D models (Cat, Nature Kit, blocky residents, Cube Pets)
+│   └── levels/                  # 3D level scenes (Level01..Level08; Level07 is bonus)
 ├── scripts/
 │   ├── core/                    # Shared components (BackToMenuButton.gd)
 │   ├── ui/                      # UI controller scripts (MainMenuController.gd)

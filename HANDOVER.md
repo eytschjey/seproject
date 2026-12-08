@@ -1,12 +1,14 @@
 # HANDOVER.md — Project State & Backlog for Incoming Agent
 
-**Timestamp:** November 25, 2026  
+**Timestamp:** December 8, 2026
 **Repository:** `https://github.com/eytschjey/seproject.git` (Branch: `main`)  
 **Context:** 3D logic puzzle-adventure game built with Godot 4, translating classical mathematical logic riddles into 3D environmental gameplay.
 
 ---
 
 ## 📌 Executive Summary of Completed Work
+
+16. **Einstein's Zebra Puzzle (`PBI-16` / `#29`):** Added `ZebraPuzzleLogic.gd` with exhaustive permutation solving and canonical clue validation, plus a five-house garden where clicking the house, person, pet, drink, or cigarette opens a contextual choice popup. Five Kenney blocky characters are scaled to the house proportions; the flag shirt overlay changes with nationality. Cube Pets dog and fox models replace those two pet greyboxes and are scaled to match, while the snail, horse, and zebra remain greybox because no matching models were supplied. Muted Kenney Nature Kit prefabs provide the garden path, short side fences, oaks, bushes, and flowers. Includes all 14 clues, menu/progress integration, and headless logic and scene suites (`TestZebraPuzzle.gd`, `TestLevel08Scene.gd`).
 
 1. **Riddle Research, Requirements & Game Design:**
    * All 21 logic riddles from Prof. Dr. Karl Stroetmann's textbook extracted and formalized in [`story/logical_riddles.md`](story/logical_riddles.md).
@@ -83,13 +85,14 @@
    * **Automated Tests:** [`tests/TestMidnightBridge.gd`](tests/TestMidnightBridge.gd) (45 unit assertions) & [`tests/TestLevel07Scene.gd`](tests/TestLevel07Scene.gd) (17 integration checks).
 
 14. **Persistent Save State & Main Menu Progress (`PBI-13` / `#13`):**
-   * **Headless Persistence Model:** [`scripts/logic/ProgressStore.gd`](scripts/logic/ProgressStore.gd) persists completed level IDs (`level01`–`level07`) via Godot `ConfigFile` (`user://save.cfg`) with signals (`level_completed`, `progress_changed`) and a `record_completion()` helper wired into all 7 level controllers.
-   * **Main Menu UI:** [`scenes/ui/MainMenu.tscn`](scenes/ui/MainMenu.tscn) + [`scripts/ui/MainMenuController.gd`](scripts/ui/MainMenuController.gd) displays `Progress: N / 7 Completed`, highlights completed levels with a `✓ ` badge, and provides a `Reset Progress` button.
-   * **Automated Test:** [`tests/TestProgressStore.gd`](tests/TestProgressStore.gd) (19 checks passing).
+   * **Headless Persistence Model:** [`scripts/logic/ProgressStore.gd`](scripts/logic/ProgressStore.gd) persists completed level IDs (`level01`–`level08`) via Godot `ConfigFile` (`user://save.cfg`) with signals (`level_completed`, `progress_changed`) and a `record_completion()` helper.
+   * **Main Menu UI:** [`scenes/ui/MainMenu.tscn`](scenes/ui/MainMenu.tscn) + [`scripts/ui/MainMenuController.gd`](scripts/ui/MainMenuController.gd) displays `Progress: N / 8 Completed`, highlights completed levels with a `✓ ` badge, and provides a `Reset Progress` button.
+   * **Automated Test:** [`tests/TestProgressStore.gd`](tests/TestProgressStore.gd) (21 checks passing).
 
 15. **GitHub Actions CI Pipeline (`PBI-14` / `#14`):**
    * **Workflow & Runner:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) downloads/caches Godot `4.7.2-stable`, runs `--headless --import --quit`, and executes [`scripts/ci/run_tests.sh`](scripts/ci/run_tests.sh) on every push to `main` and every Pull Request targeting `main`.
-   * **Coverage:** Runs all 18 headless unit & integration test suites and validates all 11 `.tscn` scenes in one command (`GODOT_BIN=/path/to/godot ./scripts/ci/run_tests.sh`).
+   * **Coverage:** Runs all 20 headless unit & integration test suites and validates all 12 `.tscn` scenes in one command (`GODOT_BIN=/path/to/godot ./scripts/ci/run_tests.sh`).
+   * Level 8 adds `TestZebraPuzzle.gd` and `TestLevel08Scene.gd`; current coverage is 20 test suites and 12 scene validations.
 
 ---
 
@@ -188,6 +191,8 @@ godot --headless -s res://tests/TestLevel05Scene.gd
 godot --headless -s res://tests/TestLevel06Scene.gd
 godot --headless -s res://tests/TestMidnightBridge.gd
 godot --headless -s res://tests/TestLevel07Scene.gd
+godot --headless -s res://tests/TestZebraPuzzle.gd
+godot --headless -s res://tests/TestLevel08Scene.gd
 
 # 7. Global Navigation, UI & Player
 godot --headless -s res://tests/TestMainMenu.gd
@@ -207,6 +212,7 @@ godot --headless --validate --quit scenes/levels/Level04_KnightsChasm.tscn
 godot --headless --validate --quit scenes/levels/Level05_DreadburyManor.tscn
 godot --headless --validate --quit scenes/levels/Level06_Cat.tscn
 godot --headless --validate --quit scenes/levels/Level07_MidnightBridge.tscn
+godot --headless --validate --quit scenes/levels/Level08_ZebraPuzzle.tscn
 
 # 9. Launch Godot game directly to test interactively
 godot

@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/kenney_nature_kit/plant_bushDetailed.glb" id="1_model"]
+[ext_resource type="Script" path="res://scripts/levels/NaturePalette.gd" id="2_palette"]
+
+[node name="NatureBush" instance=ExtResource("1_model")]
+script = ExtResource("2_palette")

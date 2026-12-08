@@ -11,6 +11,7 @@ func _init() -> void:
 	await process_frame
 
 	t.check(m.level_buttons.size() == m.LEVELS.size(), "Main menu creates one button per configured level")
+	t.check(m.LEVELS[7]["id"] == "level08" and m.LEVELS[7]["scene"] == "res://scenes/levels/Level08_ZebraPuzzle.tscn", "Level 8 menu entry points to Einstein's Zebra Puzzle")
 	var all_enabled := true
 	for b in m.level_buttons:
 		if b.disabled:
@@ -32,5 +33,8 @@ func _init() -> void:
 		back.pressed.emit()
 		await create_timer(0.5).timeout
 		t.check(current_scene.name == "MainMenu", "Clicking BackToMenuButton returns to MainMenu")
+		current_scene.level_buttons[7].pressed.emit()
+		await create_timer(0.5).timeout
+		t.check(current_scene.name == "Level08ZebraPuzzle", "Clicking Level 8 loads Einstein's Zebra Puzzle")
 
 	t.finish(self)

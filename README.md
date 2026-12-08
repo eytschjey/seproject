@@ -16,11 +16,12 @@ A first-person / third-person 3D puzzle-adventure game built with **Godot 4**, w
 - [x] **Level 4 (Knight's Chasm):** Headless logic ([`KnightsTourLogic.gd`](scripts/logic/KnightsTourLogic.gd), 26 assertions in [`TestKnightsTour.gd`](tests/TestKnightsTour.gd)), 3D lava cavern scene ([`Level04_KnightsChasm.tscn`](scenes/levels/Level04_KnightsChasm.tscn)) with non-overlapping Charcoal-Slate & Muted Steel-Blue HUD styling against the black & orange lava background, Auto-Solve debug button, and [`TestLevel04Scene.gd`](tests/TestLevel04Scene.gd).
 - [x] **Level 5 (Dreadbury Manor):** Headless first-order logic model checker ([`DreadburyLogic.gd`](scripts/logic/DreadburyLogic.gd), 62 assertions in [`TestDreadbury.gd`](tests/TestDreadbury.gd)) supporting 3 randomized, uniquely deducible outcomes (Aunt Agatha, The Butler, or Charles) with dynamic clues, contradiction proofs, and outcome-specific endings; 3D Victorian manor scene ([`Level05_DreadburyManor.tscn`](scenes/levels/Level05_DreadburyManor.tscn)) with subtle Dusk-Plum & Muted Pewter HUD theme, Auto-Solve debug button, and [`TestLevel05Scene.gd`](tests/TestLevel05Scene.gd).
 - [x] **Level 6 (The Cat Sanctuary):** 3D model showcase scene ([`Level06_Cat.tscn`](scenes/levels/Level06_Cat.tscn)) presenting the imported [`cat.glb`](assets/models/characters/cat.glb) asset and prefab ([`Cat.tscn`](scenes/props/Cat.tscn)) with turntable spin, skeletal animation playback, 3D mouse picking, subtle Warm Taupe & Dusty Rose HUD theme, and [`TestLevel06Scene.gd`](tests/TestLevel06Scene.gd).
-- [x] **Main Menu & Persistent Progress:** Level select screen ([`MainMenu.tscn`](scenes/ui/MainMenu.tscn), startup scene) with subtle Slate-Indigo styling, muted per-level accent borders, Levels 1–6 + Bonus Chamber unlocked, persistent completion tracking ([`ProgressStore.gd`](scripts/logic/ProgressStore.gd) via `user://save.cfg`, `✓` badges, progress counter, `Reset Progress`, 19 checks in [`TestProgressStore.gd`](tests/TestProgressStore.gd)), and a non-overlapping `< Menu` button in each level.
+- [x] **Main Menu & Persistent Progress:** Level select screen ([`MainMenu.tscn`](scenes/ui/MainMenu.tscn), startup scene) with subtle Slate-Indigo styling, muted per-level accent borders, Levels 1–6, Bonus Chamber, and Level 8 unlocked, persistent completion tracking ([`ProgressStore.gd`](scripts/logic/ProgressStore.gd) via `user://save.cfg`, `✓` badges, progress counter, `Reset Progress`, verified in [`TestProgressStore.gd`](tests/TestProgressStore.gd)), and a `< Menu` button in each level.
 - [x] **In-Game Logic Journal & Deduction Matrix:** Headless [`JournalState.gd`](scripts/logic/JournalState.gd) + toggleable overlay ([`Journal.tscn`](scenes/ui/Journal.tscn) via `[J]`/`[Tab]` or HUD button) automatically logging discovered door inscriptions in Level 2 (with a 9×4 deduction matrix) and clues/FOL formulas in Level 5 (with a 3×4 suspect matrix), verified by [`TestJournal.gd`](tests/TestJournal.gd) (53 checks).
 - [x] **First-Person 3D Player Controller:** Reusable [`Player.tscn`](scenes/player/Player.tscn), [`PlayerController.gd`](scripts/player/PlayerController.gd) (WASD, Sprint, Jump, mouse look with `Esc` toggle, centered `RayCast3D` & `[E]` prompt HUD), and [`Interactable3D.gd`](scripts/core/Interactable3D.gd), verified by [`TestPlayerController.gd`](tests/TestPlayerController.gd) (21 checks).
 - [x] **Bonus Chamber (The Midnight Bridge):** Headless Bridge & Torch state machine, undo, and Dijkstra optimal 15-minute solver ([`MidnightBridgeLogic.gd`](scripts/logic/MidnightBridgeLogic.gd), 45 assertions in [`TestMidnightBridge.gd`](tests/TestMidnightBridge.gd)), playable 3D midnight ravine scene ([`Level07_MidnightBridge.tscn`](scenes/levels/Level07_MidnightBridge.tscn)) with 3D picking, flickering shrinking torch light, 15:00 countdown, Auto-Solve debug button, Main Menu entry, and integration test ([`TestLevel07Scene.gd`](tests/TestLevel07Scene.gd), 17 checks).
-- [x] **GitHub Actions CI Pipeline:** Automated workflow ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) and shared runner ([`scripts/ci/run_tests.sh`](scripts/ci/run_tests.sh)) executing all 18 headless test suites and validating all 11 scenes on every push and PR to `main`.
+- [x] **Level 8 (Einstein's Zebra Puzzle):** Headless solver ([`ZebraPuzzleLogic.gd`](scripts/logic/ZebraPuzzleLogic.gd)) enumerates the unique assignment satisfying all 14 clues. In the five-house 3D garden ([`Level08_ZebraPuzzle.tscn`](scenes/levels/Level08_ZebraPuzzle.tscn)), players click houses, residents, pets, drinks, and cigarette models to open contextual choice popups; models update to show chosen colors, flag shirts, pets, and drinks. Five distinct Kenney blocky characters serve as residents, and Cube Pets models represent dogs and foxes; the missing snail, horse, and zebra models remain greybox. Garden scenery uses reusable prefabs from Kenney's CC0 Nature Kit ([`assets/models/environment/kenney_nature_kit`](assets/models/environment/kenney_nature_kit)). [`TestZebraPuzzle.gd`](tests/TestZebraPuzzle.gd) and [`TestLevel08Scene.gd`](tests/TestLevel08Scene.gd) cover the solver and interaction flow.
+- [x] **GitHub Actions CI Pipeline:** Automated workflow ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) and shared runner ([`scripts/ci/run_tests.sh`](scripts/ci/run_tests.sh)) executing all 20 headless test suites and validating all 12 scenes on every push and PR to `main`.
 - [x] **Project Tracking & Workflow:** Open PBIs (`PBI-03`, `PBI-05`–`PBI-08`, `PBI-12`, `PBI-15`) tracked as GitHub Issues with standard priority/domain labels, and branch/PR development rules defined in [`AGENTS.md`](AGENTS.md).
 - [ ] **Next Up:** 3D asset integration replacing CSG greyboxes with glTF models (`#3`, `#5`–`#8`), First-Person gameplay across remaining levels after 3D asset insertion (`#27`), and Audio & Atmosphere (`#12`).
 
@@ -43,6 +44,7 @@ Rather than solving abstract logic puzzles on paper or through 2D menus, players
 | **Level 5: Dreadbury Manor** | *Who Killed Aunt Agatha?* (Ch. 6, §6.5.2) | Stormy Victorian Mansion | **Detective Investigation:** Interrogating suspects (Charles & the Butler), collecting written clues, and proving the truth at an accusation altar. | **Playable Prototype** |
 | **Level 6: The Cat Sanctuary** | *3D Asset Exhibit & Demo* | Marble Gallery Pavilion | **3D Inspection & Interaction:** Turntable orbit, animation playback ('Take 001'), and direct 3D mouse petting. | **Playable Exhibit** |
 | **Bonus: The Midnight Bridge** | *Bridge & Torch Problem* (Ch. 5, Ex. 25) | Dark Ravine Rope Bridge | **Resource & Time Management:** Guiding 4 characters of differing speeds across a swaying bridge before a 15-minute torch burns out. | **Playable Prototype** |
+| **Level 8: Einstein's Zebra Puzzle** | *Zebra Puzzle* (Ch. 4, §4.8.2) | Five-house deduction garden | **Multi-category Deduction:** Match five categories to five houses from 14 clues. | **Playable Prototype** |
 
 Full game design specifications and exact riddle texts are located in [`story/level_progression.md`](story/level_progression.md).
 
@@ -83,7 +85,8 @@ seproject/
 │       ├── Level04_KnightsChasm.tscn # Playable 3D greybox scene for Level 4
 │       ├── Level05_DreadburyManor.tscn # Playable 3D greybox scene for Level 5
 │       ├── Level06_Cat.tscn       # Playable 3D exhibit scene for Level 6
-│       └── Level07_MidnightBridge.tscn # Playable 3D bonus chamber (Bridge & Torch)
+│       ├── Level07_MidnightBridge.tscn # Playable 3D bonus chamber (Bridge & Torch)
+│       └── Level08_ZebraPuzzle.tscn # Playable Einstein Zebra deduction level
 │
 ├── scripts/
 │   ├── core/
@@ -101,7 +104,8 @@ seproject/
 │   │   ├── Level04Controller.gd   # 3D visuals & UI controller for Level 4
 │   │   ├── Level05Controller.gd   # 3D visuals & UI controller for Level 5
 │   │   ├── Level06Controller.gd   # 3D visuals & UI controller for Level 6
-│   │   └── Level07Controller.gd   # 3D visuals, torch flicker & UI controller for Bonus Chamber
+│   │   ├── Level07Controller.gd   # 3D visuals, torch flicker & UI controller for Bonus Chamber
+│   │   └── Level08ZebraController.gd # Clickable greybox models, choice popup & clue UI
 │   └── logic/
 │       ├── RiverCrossingLogic.gd  # Headless rules validator for Wolf, Goat & Cabbage
 │       ├── NinePortalsLogic.gd    # Headless rules & solver for the Nine Portals
@@ -110,7 +114,8 @@ seproject/
 │       ├── DreadburyLogic.gd      # Headless first-order model checker for Dreadbury Manor
 │       ├── JournalState.gd        # Headless data model for the In-Game Logic Journal
 │       ├── MidnightBridgeLogic.gd # Headless Bridge & Torch rules & Dijkstra solver
-│       └── ProgressStore.gd       # Headless persistent progress store (user://save.cfg)
+│       ├── ProgressStore.gd       # Headless persistent progress store (user://save.cfg)
+│       └── ZebraPuzzleLogic.gd    # Headless Einstein Zebra constraints & solver
 │
 ├── tests/
 │   ├── TestRiverCrossing.gd       # Unit tests for pure logic rules (46 assertions)
@@ -130,7 +135,9 @@ seproject/
 │   ├── TestPlayerController.gd    # Unit & physics tests for Player.tscn & Interactable3D (21 checks)
 │   ├── TestMidnightBridge.gd      # Unit tests for Midnight Bridge logic & solver (45 assertions)
 │   ├── TestLevel07Scene.gd        # Integration test for Bonus Chamber 3D scene & torch (17 checks)
-│   └── TestProgressStore.gd       # Persistence & Main Menu progress UI tests (19 checks)
+│   ├── TestProgressStore.gd       # Persistence & Main Menu progress UI tests
+│   ├── TestZebraPuzzle.gd         # Zebra clue consistency, uniqueness & assignment tests
+│   └── TestLevel08Scene.gd        # Level 8 model picking, choice popup & completion
 │
 ├── project.godot                  # Godot 4.x project configuration & input maps
 ├── icon.svg                       # Default project icon
@@ -183,6 +190,7 @@ godot --headless -s res://tests/TestQueens.gd          # Level 3 (29 assertions)
 godot --headless -s res://tests/TestKnightsTour.gd     # Level 4 (26 assertions)
 godot --headless -s res://tests/TestDreadbury.gd       # Level 5 (62 assertions)
 godot --headless -s res://tests/TestMidnightBridge.gd  # Bonus: Midnight Bridge (45 assertions)
+godot --headless -s res://tests/TestZebraPuzzle.gd     # Level 8: Einstein's Zebra logic
 ```
 
 ### 3D Scene & UI Integration Tests:
@@ -195,6 +203,7 @@ godot --headless -s res://tests/TestLevel04Scene.gd      # Level 4 UI & Auto-Sol
 godot --headless -s res://tests/TestLevel05Scene.gd      # Level 5 UI & Auto-Solve
 godot --headless -s res://tests/TestLevel06Scene.gd      # Level 6 Cat Showcase UI & Petting
 godot --headless -s res://tests/TestLevel07Scene.gd      # Bonus: Midnight Bridge 3D Scene, Torch & Auto-Solve
+godot --headless -s res://tests/TestLevel08Scene.gd      # Level 8: Zebra Puzzle assignment & completion
 godot --headless -s res://tests/TestMainMenu.gd          # Level Select & Navigation
 godot --headless -s res://tests/TestProgressStore.gd     # Save State & Main Menu Progress Display
 godot --headless -s res://tests/TestJournal.gd           # Logic Journal Model, UI & Level 2/5 Integration

@@ -251,3 +251,11 @@ Jede User Story folgt dem agilen Format (**Als** `<Rolle>` **möchte ich** `<Fun
 - **Status:** Implementiert *(Headless-Logik `MidnightBridgeLogic.gd`, 3D-Szene `Level07_MidnightBridge.tscn`, flackernde Fackel, Auto-Solver & 62 Tests)*
 - **Akzeptanzkriterien:**
   - **Gegeben**, vier Reisende mit Überquerungszeiten von 1, 2, 5 und 8 Minuten, **Wenn** ich Paare mit der Fackel über die Brücke führe, **Dann** erhöht sich die verstrichene Zeit um die Geschwindigkeit der langsameren Person, ein Überschreiten von 15 Minuten lässt das Rätsel scheitern, und das Überqueren aller vier in $\le 15$ Minuten löst es.
+
+### US-28: Einsteins Zebra-Rätsel deduzieren
+- **Story:** Als **Spieler** möchte ich die fünf Hauskategorien anhand logischer Hinweise zuordnen, damit ich durch schrittweise Deduktion herausfinde, wer das Zebra besitzt.
+- **Zugehörige Anforderungen:** `FR-09`
+- **Status:** Implementiert *(Headless-Modell, fünf Häuser, 14 Hinweise, vollständige Zuordnung und Siegprüfung)*
+- **Akzeptanzkriterien:**
+  - **Gegeben**, fünf Häuser und die 14 Hinweise sind sichtbar, **Wenn** ich ein Haus, einen Bewohner, ein Haustier, ein Getränk oder eine Zigarettenpackung anklicke und den passenden Eintrag im Popup wähle, **Dann** wird das Modell sichtbar aktualisiert und genau eine Auswahl je Kategorie und Hausbelegung geführt.
+  - **Gegeben**, alle Kategorien sind zugeordnet, **Wenn** ich die Lösung prüfe, **Dann** akzeptiert das Spiel nur eine vollständige Belegung, die alle Hinweise erfüllt, und bestätigt, dass der Japaner das Zebra besitzt.

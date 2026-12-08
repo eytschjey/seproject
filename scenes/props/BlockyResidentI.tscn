@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/characters/blocky_kenney/character-i.glb" id="1_model"]
+
+[node name="BlockyResidentI" instance=ExtResource("1_model")]
