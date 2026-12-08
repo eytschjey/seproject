@@ -138,10 +138,10 @@ func _build_houses() -> void:
 	world.environment = environment
 	add_child(world)
 	camera = Camera3D.new()
-	camera.position = Vector3(0, 8.0, 24.0)
+	camera.position = Vector3(0, 6.8, 16.0)
 	camera.fov = 50
 	add_child(camera)
-	camera.look_at(Vector3(0, 1.3, 1.1), Vector3.UP)
+	camera.look_at(Vector3(0, 0.5, 0.8), Vector3.UP)
 	camera.current = true
 
 func _build_house_model(house: Node3D, house_index: int) -> void:
