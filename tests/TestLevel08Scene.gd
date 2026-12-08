@@ -14,7 +14,7 @@ func _init() -> void:
 	current_scene = scene
 	await process_frame
 	t.check(scene.logic != null, "Level creates its headless logic model")
-	t.check(get_nodes_in_group("level08_garden_scenery").size() == 49, "Garden scene includes path, fence, trees, bushes, and flowers")
+	t.check(get_nodes_in_group("level08_garden_scenery").size() == 33, "Garden scene includes path, side fences, trees, bushes, and flowers")
 	t.check(scene.click_targets.size() == 25, "Five model categories in each of five houses have click targets")
 	var target_counts: Dictionary = {}
 	for target in scene.click_targets:

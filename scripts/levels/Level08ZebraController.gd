@@ -159,16 +159,16 @@ func _build_garden_scenery() -> void:
 		path_tile.position = Vector3(-9.0 + float(tile_index), 0.02, 3.25)
 		path_tile.add_to_group("level08_garden_scenery")
 		add_child(path_tile)
-	for fence_index in 20:
-		var fence := FENCE_SCENE.instantiate() as Node3D
-		fence.position = Vector3(-9.5 + float(fence_index), 0.02, -3.1)
-		fence.add_to_group("level08_garden_scenery")
-		add_child(fence)
+	for fence_side in [-1.0, 1.0]:
+		for fence_index in 3:
+			var fence := FENCE_SCENE.instantiate() as Node3D
+			fence.position = Vector3(fence_side * 9.0, 0.02, -1.0 + float(fence_index))
+			fence.rotation.y = PI / 2.0
+			fence.add_to_group("level08_garden_scenery")
+			add_child(fence)
 	for tree_data in [
-		{"position": Vector3(-9.0, 0.0, -3.9), "scale": 1.8},
-		{"position": Vector3(-6.3, 0.0, -4.1), "scale": 1.5},
-		{"position": Vector3(6.3, 0.0, -4.1), "scale": 1.5},
-		{"position": Vector3(9.0, 0.0, -3.9), "scale": 1.8},
+		{"position": Vector3(-9.6, 0.0, -0.8), "scale": 1.6},
+		{"position": Vector3(9.6, 0.0, -0.8), "scale": 1.6},
 	]:
 		var tree := TREE_SCENE.instantiate() as Node3D
 		tree.position = tree_data["position"]
@@ -176,12 +176,12 @@ func _build_garden_scenery() -> void:
 		tree.add_to_group("level08_garden_scenery")
 		add_child(tree)
 	for decoration in [
-		{"scene": BUSH_SCENE, "position": Vector3(-8.1, 0.0, 2.8), "scale": 1.5},
-		{"scene": BUSH_SCENE, "position": Vector3(8.1, 0.0, 2.8), "scale": 1.5},
-		{"scene": RED_FLOWER_SCENE, "position": Vector3(-7.3, 0.0, 2.8), "scale": 1.5},
-		{"scene": YELLOW_FLOWER_SCENE, "position": Vector3(-5.8, 0.0, 2.8), "scale": 1.5},
-		{"scene": YELLOW_FLOWER_SCENE, "position": Vector3(5.8, 0.0, 2.8), "scale": 1.5},
-		{"scene": RED_FLOWER_SCENE, "position": Vector3(7.3, 0.0, 2.8), "scale": 1.5},
+		{"scene": BUSH_SCENE, "position": Vector3(-8.8, 0.0, 2.3), "scale": 1.8},
+		{"scene": BUSH_SCENE, "position": Vector3(8.8, 0.0, 2.3), "scale": 1.8},
+		{"scene": RED_FLOWER_SCENE, "position": Vector3(-8.2, 0.0, 3.2), "scale": 1.8},
+		{"scene": YELLOW_FLOWER_SCENE, "position": Vector3(-7.7, 0.0, 2.4), "scale": 1.8},
+		{"scene": YELLOW_FLOWER_SCENE, "position": Vector3(7.7, 0.0, 2.4), "scale": 1.8},
+		{"scene": RED_FLOWER_SCENE, "position": Vector3(8.2, 0.0, 3.2), "scale": 1.8},
 	]:
 		var prop := (decoration["scene"] as PackedScene).instantiate() as Node3D
 		prop.position = decoration["position"]
