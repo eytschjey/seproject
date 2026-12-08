@@ -15,8 +15,16 @@ func _init() -> void:
 	await process_frame
 	t.check(scene.logic != null, "Level creates its headless logic model")
 	t.check(get_nodes_in_group("level08_garden_scenery").size() == 33, "Garden scene includes path, side fences, trees, bushes, and flowers")
-	t.check(get_nodes_in_group("level08_resident_models").size() == 5, "Five distinct Kenney blocky resident models are present")
-	t.check(get_nodes_in_group("level08_cube_pet_models").size() == 10, "Dog and fox assignments use Cube Pets models in every house")
+	var residents: Array[Node] = get_nodes_in_group("level08_resident_models")
+	var cube_pets: Array[Node] = get_nodes_in_group("level08_cube_pet_models")
+	var residents_have_textures := true
+	for resident in residents:
+		residents_have_textures = residents_have_textures and _has_albedo_texture(resident)
+	var pets_have_textures := true
+	for pet_model in cube_pets:
+		pets_have_textures = pets_have_textures and _has_albedo_texture(pet_model)
+	t.check(residents.size() == 5 and residents_have_textures, "Five distinct textured Kenney blocky resident models are present")
+	t.check(cube_pets.size() == 10 and pets_have_textures, "Textured Cube Pets dog and fox models are present in every house")
 	t.check(scene.click_targets.size() == 25, "Five model categories in each of five houses have click targets")
 	var target_counts: Dictionary = {}
 	for target in scene.click_targets:
@@ -59,3 +67,15 @@ func _cleanup_save() -> void:
 	var path: String = ProjectSettings.globalize_path(TEST_SAVE_PATH)
 	if FileAccess.file_exists(path):
 		DirAccess.remove_absolute(path)
+
+func _has_albedo_texture(node: Node) -> bool:
+	if node is MeshInstance3D and node.mesh != null:
+		var mesh_instance := node as MeshInstance3D
+		for surface_index in mesh_instance.mesh.get_surface_count():
+			var material := mesh_instance.get_active_material(surface_index)
+			if material is StandardMaterial3D and material.albedo_texture != null:
+				return true
+	for child in node.get_children():
+		if _has_albedo_texture(child):
+			return true
+	return false
